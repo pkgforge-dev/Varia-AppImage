@@ -25,7 +25,7 @@ quick-sharun /usr/bin/varia \
              /usr/bin/normalizer \
              /usr/bin/ffmpeg \
              /usr/bin/ffprobe \
-             /usr/bin/aria2c \
+             /usr/bin/aria2-next \
              /usr/bin/aria2p \
              /usr/bin/yt-dlp \
              /usr/bin/qjs \
@@ -40,7 +40,7 @@ cat << 'EOF' > ./AppDir/bin/varia
 #!/bin/sh
 pythonexec="$APPDIR/bin/python"
 
-aria2cexec="$APPDIR/bin/aria2c"
+aria2cexec="$APPDIR/bin/aria2-next"
 ffmpegexec="$APPDIR/bin/ffmpeg"
 sevenzexec="$APPDIR/bin/7z"
 jsruntimeexec="$APPDIR/bin/qjs"
@@ -69,7 +69,8 @@ done
 
 if [ ! -f "$aria2cexec" ] || [ ! -f "$ffmpegexec" ] || [ ! -f "$sevenzexec" ] || [ ! -f "$jsruntimeexec" ]; then
 	echo "Given paths for dependencies not found, searching the system for them..."
-	aria2cexec="$(command -v aria2c)"
+	aria2cexec="$(command -v aria2-next)"
+	[ -f "$aria2cexec" ] || aria2cexec="$(command -v aria2c)"
 	ffmpegexec="$(command -v ffmpeg)"
 	sevenzexec="$(command -v 7z)"
 	jsruntimeexec="$(command -v $jsruntimeexecname)"
